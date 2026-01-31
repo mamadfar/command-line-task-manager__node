@@ -1,0 +1,35 @@
+{
+  "name": "command-line-task-manager__node",
+  "version": "1.0.0",
+  "description": "A command line task manager built with Node.js",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "tsc && node dist/index.js",
+    "dev": "nodemon --watch src --ext ts --exec \"node --loader ts-node/esm src/index.ts\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mamadfar/command-line-task-manager__node.git"
+  },
+  "keywords": [],
+  "author": "Mohammad Farhadi",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mamadfar/command-line-task-manager__node/issues"
+  },
+  "homepage": "https://github.com/mamadfar/command-line-task-manager__node#readme",
+  "dependencies": {
+    "@inquirer/prompts": "^8.2.0",
+    "axios": "^1.13.2",
+    "chalk": "^5.6.2",
+    "csv": "^6.4.1",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
