@@ -4,6 +4,7 @@ import util from 'util'
 import chalk from 'chalk'
 
 import DB from './db.js'
+import { ITask } from './types/task.type.js';
 
 export default class Task {
     #id = 0;
@@ -57,7 +58,7 @@ export default class Task {
         }
     }
 
-    static getTaskById(id: number): Task | false {
+    static getTaskById(id: number): ITask | false {
         const data = DB.getTaskById(id);
         if (data) {
             const task = new Task(data.title, data.completed);
@@ -68,7 +69,7 @@ export default class Task {
         }
     }
 
-    static getTaskByTitle(title: string): Task | false {
+    static getTaskByTitle(title: string): ITask | false {
         const data = DB.getTaskByTitle(title);
         if (data) {
             const task = new Task(data.title, data.completed);
@@ -79,8 +80,11 @@ export default class Task {
         }
     }
 
-    static getAllTasks(): Task[] {
+    static getAllTasks(rawObject = false): ITask[] {
         const data = DB.getAllTasks();
+        if (rawObject) {
+            return data;
+        }
         return data.map(task => {
             const t = new Task(task.title, task.completed);
             t.#id = task.id;

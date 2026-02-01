@@ -26,7 +26,6 @@ export default class DB {
     static resetDB() {
         try {
             fs.writeFileSync(filename, '[]', 'utf-8');
-            console.log(success('Database reset successfully!'));
             return true;
         } catch (error) {
             throw new Error('Could not reset database file!', error as any);
