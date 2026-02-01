@@ -29,16 +29,16 @@ if (command) {
             Action.deleteAll();
             break;
         case 'edit':
-            // Action.edit();
+            Action.edit();
             break;
         case 'export':
-            // Action.export();
+            Action.export();
             break;
         case 'import':
-            // Action.import();
+            Action.import();
             break;
         case 'download':
-            // Action.download();
+            Action.download();
             break;
         default:
             ErrorUtil.consoleMessage(`Unknown command`, 'error');
